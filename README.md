@@ -113,7 +113,7 @@ Context Rex works offline. Your journal lives in a SQLite database on your compu
 
 ## Help test the beta
 
-The packaged app passed 219 automated tests, including a backup and restore of 100,000 synthetic records. Please check imported measurements against your original logs and keep an independent backup.
+For v0.1.0, 219 automated tests ran against the compiled app extracted from the `.deb`. All passed, including a backup and restore of 100,000 synthetic records. Please check imported measurements against your original logs and keep an independent backup.
 
 [Report a bug or share feedback](https://github.com/HatchyManLabs/Context-Rex/issues/new/choose) · [Troubleshooting](GUIDE.md#troubleshooting)
 
@@ -129,6 +129,6 @@ Use sample data or made-up values in reports. Remove private prompts, paths and 
 
 **A note from Hatchyman**
 
-This is my first software release. I built Context Rex to keep track of my own experiments. It’s 100% vibe-coded with Codex and GPT 6.3 Astra. I’m keeping this beta closed source while I work through early feedback. I plan to open source Context Rex once I’ve ironed out a few things.
+This is my first software release. I built Context Rex to keep track of my own experiments. It’s 100% vibe-coded with Codex and GPT 6.3 Astra. I’m keeping this beta closed source while I work through early feedback. I’m strongly considering making Context Rex open source.
 
 For now, the [Context Rex Personal and Creator License v1.1](LICENSE.txt) applies. You keep the rights to your data and can export existing records even if you decline the license. Please share the [official download link](https://github.com/HatchyManLabs/Context-Rex/releases) instead of redistributing the installer. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Licensing questions](mailto:hatchymanlabs@gmail.com)
