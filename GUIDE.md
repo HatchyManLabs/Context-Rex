@@ -1,6 +1,6 @@
 # Context Rex user guide
 
-[Meet Rex](README.md) · [Linux setup](README.md#linux-beta) · [Beta feedback](README.md#help-test-the-beta)
+[Context Rex](README.md) · [Linux setup](README.md#linux-beta) · [Beta feedback](README.md#help-test-the-beta)
 
 **First visit?** [Try the built-in comparison](#try-the-built-in-comparison) without saving anything. To test the log importer and hatch Rex, [practice with fictional runs](#practice-with-fictional-runs). If you already have results, start with [your first experiment](#first-experiment).
 
@@ -231,7 +231,9 @@ Choose **Apply filters** to update totals, activity, charts and recent runs. Wit
 
 **A run is missing from the chart.** Find it in **All runs** and check the status, context limit and selected measurement. A warmup or failed attempt stays in history. Check the date range, machine and engine selections as well as [Overview filters](#overview-filters).
 
-**Paste log missed a value.** Choose the engine first. Paste a single supported timing summary, check the preview and apply it before filling any gaps by hand. Leave unknown values blank. [See how imported measurements work](#measurements).
+**Paste log missed a value.** Choose the engine first. Paste one llama.cpp or Basalt timing summary at a time. If a server log contains several requests, select the lines for just one. Context Rex doesn’t import `llama-bench` results tables in v0.1.0. Enter those measurements by hand and leave unknown values blank. [See how imported measurements work](#measurements).
+
+**Recording a series of runs?** In a measurement field, press **Enter** to save the run and keep your setup. Change the context limit or another setting, enter the next result and repeat. Use **Ctrl+Enter** for the final run to save and close.
 
 **Choose backup won’t open my SQLite copy.** This picker accepts JSON. Follow the [SQLite recovery steps](#recovering-a-sqlite-copy) for a full database copy.
 
@@ -275,4 +277,4 @@ After a successful restore the window reloads. Reopen any other windows before e
 - **Export share-safe CSV** includes standard measurements, run IDs, timestamps, model and engine labels, version, quantization, status, quality and cache state. Machine names become numbered aliases within each file. Review labels and timestamps before sharing.
 - **Review private export → Export complete CSV** includes machine names, hardware, custom fields, notes, settings, commands and argument values. Only the dedicated prompt text field is omitted. Other fields can still contain prompts, credentials or private paths. Use JSON backups for recovery.
 
-[Back to guide topics](#context-rex-user-guide) · [Meet Rex](README.md) · [Beta feedback](README.md#help-test-the-beta)
+[Back to guide topics](#context-rex-user-guide) · [Meet Rex](README.md#meet-rex) · [Beta feedback](README.md#help-test-the-beta)
