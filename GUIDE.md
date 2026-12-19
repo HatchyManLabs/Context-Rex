@@ -1,18 +1,75 @@
 # Context Rex user guide
 
-[Back to Meet Rex](README.md)
+[Meet Rex](README.md) · [Linux setup](README.md#linux-beta) · [Beta feedback](README.md#help-test-the-beta)
 
-This guide covers the Linux desktop app. To explore a comparison before logging a run, open **Overview → Sample models → Compare engines → View values**. The built-in examples are simulated and never enter your history.
+**First visit?** [Try the built-in comparison](#try-the-built-in-comparison) without saving anything. To test the log importer and hatch Rex, [practice with fictional runs](#practice-with-fictional-runs). If you already have results, start with [your first experiment](#first-experiment).
+
+- **Set up** · [Machines](#machines) · [Engines](#engines-and-launch-arguments) · [Find a saved flag](#find-a-saved-flag) · [Appearance](#appearance) · [Rex](#rex)
+- **Compare** · [Engines or machines](#compare-llamacpp-and-basalt) · [Parallel workloads](#parallel-workloads) · [Filters](#overview-filters) · [Save a comparison](#save-a-comparison)
+- **Read results** · [Measurements](#measurements) · [Charts](#reading-the-chart) · [Speed records](#speed-records) · [Troubleshooting](#troubleshooting)
+- **Keep your data** · [Backups](#data-and-recovery) · [Recover JSON](#recovering-a-json-backup) · [Recover SQLite](#recovering-a-sqlite-copy) · [Export results](#exporting-results)
+
+## Try the built-in comparison
+
+With no saved runs, open **Overview** with no filters. **Sample models** shows 148 simulated runs on three machines. If the samples are hidden, choose **Show samples** or go straight to **Preview sample comparison**.
+
+1. Choose **Compare engines** in the sample menu. This switches to one model on one machine. Each engine has three simulated runs at each of seven context limits.
+2. Choose **Generation speed** and open **View values**. At 8K, the llama.cpp median is 92 tokens per second and the Basalt median is 78. Select **Basalt** as your baseline. The difference of 14 is now measured against 78, so the table shows +17.95%.
+3. Close the table, choose **Compare machines** and switch to **Peak VRAM**. This holds the model and engine constant. Look at the two machines at the same context limit.
+
+**Hide samples** and **Show samples** are reversible, including after you add a machine. You can also change the preference under **Settings → Sample overview**. Examples stay out of filters, saved runs, backups and exports. Once you save a run, Overview shows your own data.
+
+[Full sample dashboard](media/sample-overview.png) · [Engine comparison](media/compare-engines.png) · [Exact values](media/sample-values.png) · [Memory comparison](media/compare-machines.png)
 
 ## First experiment
 
 1. Choose **Log run** or press **N**. Try “Context sweep” as the experiment. Select a machine or use **+ Add machine** in the dropdown. Enter your model, engine, prompt label and context limit in tokens. Give a recurring setup a preset name and click **Save** beside it.
-2. Enter only the measurements you have. Choose **Fields** to change the measurement row. **Add measurement** lets you enter a custom name with a unit, such as “Power (W)”. Settings like thread count go under **Settings & prompt text**. Use the same spelling on later runs.
+2. Enter only the measurements you have. A successful run needs at least one measurement in addition to any context limit. Choose **Fields** to change the measurement row. **Add measurement** lets you enter a custom name with a unit, such as “Power (W)”. Settings like thread count go under **Settings & prompt text**. Use the same spelling on later runs.
 3. Press **Enter** in a measurement field to save, retain the setup and clear the results. Change the context limit or another setting. **Ctrl+Enter** saves and closes. Record a failed attempt by changing **Status**.
 4. Under **All runs**, select rows to compare individual attempts. Or open **Experiments** and choose **Compare** to group all matching runs by context, engine or another setting. **Ctrl+K** jumps to search.
 5. Select a row to inspect it, correct a mistake, or repeat its setup. Under **Library**, save copies of prompts and presets as new versions. Historical runs keep their original values.
 
-With no saved runs, choose **Preview sample comparison** on the unfiltered **Overview** to try llama.cpp and Basalt on one simulated machine. If examples are already visible, choose **Compare engines** or **Compare machines** from the **Sample models** menu and try **View values**. **Hide samples** and **Show samples** are reversible, including after you add a machine. You can also change the preference under **Settings → Sample overview**. Examples stay out of filters, saved runs, backups and exports.
+## Practice with fictional runs
+
+**This exercise adds a machine and three runs to your journal.** Deleting the runs later won’t undo Rex’s growth. For a preview that leaves your history and Rex untouched, use the [built-in comparison](#try-the-built-in-comparison).
+
+The example timings are fictional. Use them to try both importers without a model.
+
+### 1. Record a failed attempt
+
+Press **N**. If an earlier setup appears, choose **Clear setup** first. Enter **Context sweep** for **Experiment**. In **Machine**, choose **+ Add machine** and save a machine named **Demo desktop**. Only the name is required.
+
+Set **Model** to **Demo 8B**, **Engine** to **llama.cpp**, **Quantization** to **Q4_K_M** and **Prompt** to **Short summary**. Set **Context** to **32768**, leave speeds blank and choose **Out of memory** for **Status**. Choose **Save & next**. If this is your first saved attempt, Rex hatches.
+
+### 2. Try a smaller context
+
+Keep the setup, change **Context** to **16384** and check that **Status** is **Success**. Under **Measurements → Paste log**, paste this single fictional llama.cpp result.
+
+```text
+[ Prompt: 1024.0 t/s | Generation: 42.0 t/s ]
+```
+
+![An example log preview shows 1024 tokens per second for the prompt and 42 for generation. The context limit is 16384.](media/paste-timing.png)
+
+Check the preview. Choose **Apply values** and then **Save run**. You now have two attempts and one generation speed.
+
+### 3. Repeat on another engine
+
+In **All runs**, open the successful **16K** entry. Select **Repeat on another engine**. Keep the named machine, model and context. Choose **Basalt** and use **Paste log** again.
+
+```text
+prompt 512 tokens = 0 reused + 512 read in 500 ms (1024 tok/s), 152 generated in 4 s (38 tok/s)
+```
+
+Check for **38 tok/s** under generation, choose **Apply values** and select **Save & compare**. Select **Generation speed** if needed.
+
+![Three attempts recorded. The 16K generation chart shows one measurement each for llama.cpp at 42 tokens per second and Basalt at 38.](media/three-attempts.png)
+
+**Why two bars?** The failed 32K attempt stays in history. The two successes share one context limit. Each has a sample count of one, shown as **n=1**. To come back to this chart later, [save the comparison](#save-a-comparison) from **Overview**.
+
+Open **View values**. With llama.cpp as the baseline, Basalt shows **−9.52%**. Choose the underlined **42** to filter **All runs** to the matching result. Select the row to inspect it.
+
+With your own measurements, repeat the same workload several times before drawing conclusions. Keep the prompt, output length, quantization, cache state and other settings consistent.
 
 ## Appearance
 
@@ -38,7 +95,7 @@ Click Rex for a pat, use **Feed** to share a meat stick or choose **Play** for a
 
 Rex keeps the same family as he grows. You can change families at any time without losing progress. Click a stage under **Growth** or try a locked color or outfit to preview it. **Back to Rex** discards the preview. Unlocked choices save automatically outside preview. Each saved attempt counts, including warmups and failures. Sample data and edits add nothing. Rex keeps earned growth if you delete a run.
 
-Existing histories get credit for up to 20 saved runs. The local profile travels with a SQLite copy. CSV and JSON exports omit it. Restoring JSON keeps the local profile and credits a larger restored history without counting the same runs twice.
+Existing histories get credit for up to 20 saved runs. The local profile travels with a [SQLite copy](#data-and-recovery). CSV and JSON exports omit it. Restoring JSON keeps the local profile and credits a larger restored history without counting the same runs twice.
 
 ## Machines
 
@@ -60,23 +117,44 @@ An **≈** badge means the size came from a name such as `Qwen3-8B` or `SmolLM2-
 
 **Engines** includes offline, versioned references for llama.cpp (467 flags across 46 commands) and Basalt 0.8.0 (264 across 10). Installed builds can differ. Use the command selector for your executable because aliases and value syntax can vary.
 
-1. Search by flag, alias, value hint, description or note. Pin favorites. Select a flag to see what to enter, check alternate names or add a personal note. For example, `--threads 8` means eight CPU threads. Examples leave your form blank until you enter a value. When a flag works differently across programs, **Show usage for** previews each version without changing your run. For `--flash-attn`, `llama-cli` allows the flag alone. In `llama-bench` a value such as `on` is required. The copy button copies just the flag name.
-2. Use **Add engine** for another backend. **Add argument** works on any engine. Enter a flag and a short explanation. Add a value hint for an option that takes input, or leave it blank for a switch. You can list aliases and restrict the flag to named commands. Choose **Private value** for options that should only record the flag. This does not redact older runs or backups.
-3. **Import help** reads pasted `--help` text locally. Review the proposed definitions, edit incomplete entries and select what to keep. Existing spellings and recognized credential fields are skipped. Import up to 1,000 definitions at once. The paste and the expanded preview each have a 1,000,000-character limit. Split long entries at 8,192 characters or 64 flag names including aliases. Keep the command list within 4,096 characters.
-4. In **Log run**, select an engine and open **Launch arguments**. Check any number of flags, type values and use **+** to repeat an option. Select the count to review the whole selection. Switching engines keeps a separate draft for each one while the form is open. Saving records only the current engine.
-5. **Paste command** accepts one literal command line or a list of flags. Review the recognized options before replacing the current selection. Shell pipelines, expansions and redirections are unsupported. Context Rex never executes this text. Remove private paths, prompts and credentials before pasting. Known credential flags are skipped by the parser.
-6. For a single explicit context limit such as `--ctx-size 8192` or `--max-context 8192`, the form offers a shortcut to fill **Context**. If the two limits differ, choose which one to update. Both stay unchanged until you choose.
-7. Save a preset for repeated tests. Each run and preset keeps its own command and ordered argument values. Editing a definition or removing a custom engine leaves those snapshots intact. Under **All runs → Columns**, search for individual flags. Under **Compare → Group by**, choose a launch flag to see results by value, including a distinct group for runs where it was absent.
+### Look up a flag
+
+Search by flag, alias, value hint, description or note. Pin favorites. Select a flag to see what to enter, check alternate names or add a personal note. For example, `--threads 8` means eight CPU threads. Examples leave your form blank until you enter a value. When a flag works differently across programs, **Show usage for** previews each version without changing your run. For `--flash-attn`, `llama-cli` allows the flag alone. In `llama-bench` a value such as `on` is required. The copy button copies just the flag name.
+
+### Add an engine or import help
+
+Use **Add engine** for another backend. **Add argument** works on any engine. Enter a flag and a short explanation. Add a value hint for an option that takes input, or leave it blank for a switch. You can list aliases and restrict the flag to named commands. Choose **Private value** for options that should only record the flag. This does not redact older runs or backups.
+
+**Import help** reads pasted `--help` text locally. Review the proposed definitions, edit incomplete entries and select what to keep. Existing spellings and recognized credential fields are skipped. Import up to 1,000 definitions at once. The paste and the expanded preview each have a 1,000,000-character limit. Split long entries at 8,192 characters or 64 flag names including aliases. Keep the command list within 4,096 characters.
 
 Flags and aliases must start with one or two dashes and a letter or digit. The rest can contain ASCII letters, digits, underscores, dots and dashes. Under **Engines → Review inactive custom arguments**, edit or delete older definitions with invalid or conflicting names. Existing runs keep their original settings. Context Rex blocks copying unsafe flags and terminal control characters.
 
+### Record launch arguments
+
+1. In **Log run**, select an engine and open **Launch arguments**. Check any number of flags, type values and use **+** to repeat an option. Select the count to review the whole selection. Switching engines keeps a separate draft for each one while the form is open. Saving records only the current engine.
+2. **Paste command** accepts one literal command line or a list of flags. Review the recognized options before replacing the current selection. Shell pipelines, expansions and redirections are unsupported. Context Rex never executes this text. Remove private paths, prompts and credentials before pasting. Known credential flags are skipped by the parser.
+3. For a single explicit context limit such as `--ctx-size 8192` or `--max-context 8192`, the form offers a shortcut to fill **Context**. If the two limits differ, choose which one to update. Both stay unchanged until you choose.
+4. Save a preset for repeated tests. Each run and preset keeps its own command and ordered argument values. Editing a definition or removing a custom engine leaves those snapshots intact. When you [group results by flag](#find-a-saved-flag), runs without that flag form a separate group.
+
 The **Command guide** sits beside **Quick guide** in the sidebar. Find version checks for engines, drivers, CUDA, Linux and hardware. Copy the command and run it yourself on the test machine. The project-folder option switches supported commands to relative build paths. **Find version** in Log run and shortcuts in the machine editor open the same guide.
+
+### Find a saved flag
+
+This separate example uses two fictional llama.cpp runs with a flag recorded in **Launch arguments**. Entering a number in **Context** alone, as in the [practice exercise](#practice-with-fictional-runs), won’t record a flag.
+
+1. Open **All runs → Columns**. Search for a flag you recorded, such as `--ctx-size` for llama.cpp. Select it and choose **Apply** to see each value beside the run’s status.
+2. Open **Compare → Group by** and choose **Launch · --ctx-size**. Set **Measurement** to **Generation speed**. Use **Filters** to narrow the comparison to your experiment.
+3. Select a flag value to see the runs in that group. A dash means there’s no speed to report. Check the individual attempts to find out why.
+
+![A fictional flag comparison shows 42 tokens per second at 16384 and no speed at 32768. The second group has zero successful runs out of one.](media/compare-context.png)
+
+The 16K attempt succeeded. Select the **32768** group to see why its speed is blank. In this example, the run ended with **Out of memory**.
 
 ## Compare llama.cpp and Basalt
 
 If you have only one engine logged, open a run and choose **Repeat on another engine**. Context Rex copies the machine, model, quantization, prompt, context, cache state, experiment and tags. It leaves engine-specific settings and results blank. Enter the second engine and measurements. With the same named machine and model and a different engine, **Save & compare** opens the two-engine chart. This works with any pair of engine names.
 
-If both engines already have results, open a run and choose **Compare 2 engines**. The shortcut uses that engine as the baseline and includes all engines with comparable measurements for the same model and machine. **Compare machines** works the same way with the engine fixed. Both shortcuts favor measurements at the selected run’s context limit. Check quantization, prompt, cache, and other settings on the chart.
+If both engines have comparable successful runs, open one and choose **Compare 2 engines**. The number in the button reflects how many engines qualify. The shortcut uses that engine as the baseline and includes all engines with comparable measurements for the same model and machine. **Compare 2 machines** works the same way with the engine fixed. Both shortcuts favor measurements at the selected run’s context limit. Check quantization, prompt, cache, and other settings on the chart.
 
 To select specific engines on the dashboard, follow these steps.
 
@@ -93,14 +171,24 @@ Use the same steps with one engine and multiple machines to compare hardware. Wi
 - Each point is the median of successful runs with that metric and a known context limit. Context ticks are ordered categories, equally spaced even when token counts differ. Lines break at a context measured by another series but missing from this one. With just one context, labeled bars show the medians and sample counts.
 - **View values** shows a table by context. Your first selection is the initial baseline for a single-model, two-engine comparison. Choose a different baseline in the table to recalculate the signed percentage changes at each context. An increase is positive even for a time or memory metric where lower is better. The percentage is omitted when the baseline is missing or zero. The sample count is shown as **n**. When coverage overlaps partially, **Shared contexts only** shows the rows with a measurement in every series.
 - Choose an underlined median to open exactly its contributing runs. The selected measurement is visible in that history view. You can export those runs as CSV. A **Log run** shortcut on a missing cell preselects the model, machine, engine, context and relevant setup filters when that combination is unambiguous. Review the setup before saving.
-- **Copy table** puts the visible comparison on your clipboard as a Markdown table, ready to paste into a chat or notes. It includes the series labels, medians, sample counts and changes from your chosen baseline. For a long comparison, **Copy page** copies only the current page. Sample data stays out of this action.
+- **Copy table** puts the visible comparison on your clipboard as a Markdown table, ready to paste into a chat or notes. It includes the series labels, medians, sample counts and changes from your chosen baseline. For a long comparison, **Copy page** copies only the current page. Review the series labels for machine names and other private details before sharing. Sample data stays out of this action.
 - Up to four models are shown. During a comparison the chart prioritizes models with measurements from more selected engines, then more selected machines, then more samples. The model selector filters the entire dashboard. Filtering to one model also makes comparisons with many machines easier to read.
 
 ### Save a comparison
 
-Choose **Saved views** below the Overview heading, name the current selection and choose **Save**. Reopening it uses your latest runs and keeps relative periods such as **Last 7 days** current. **Reset view** returns to the default Overview. Saved views live in the local display preferences, separate from the JSON backup. If these preferences are unavailable the app warns you that a view is saved only for the current session.
+Open a comparison on **Overview**, or change the machine, engine, model, date range or metric. Choose **Saved views** below the heading, name the selection and choose **Save**. Reopening it uses your latest runs and keeps relative periods such as **Last 7 days** current. **Reset view** returns to the default Overview. Saved views live in the local display preferences, separate from the JSON backup. If these preferences are unavailable the app warns you that a view is saved only for the current session.
 
 A saved launch command filter follows the exact command. Links from **Compare** also follow the selected setting or argument value, even after runs are edited, deleted or restored. If an older comparison link shows **Unavailable**, select the group in **Compare** again and replace your bookmark. For a launch command, choose the command in **Filters** and save the view again. You may also need to reselect values after importing JSON into a different database.
+
+## Parallel workloads
+
+Run your models in your own inference software. Context Rex records the results you enter. To see what changed when two requests ran at once, compare the same model alone and under load.
+
+1. Give the runs a common experiment name. Record one result per request when your engine reports separate timings.
+2. In **Log run → Settings & prompt text → Add setting**, enter **Concurrency** for the name. Use **1** for a request that ran alone and **2** for two simultaneous requests. Keep the spelling consistent.
+3. Open **Compare** and choose **Group by → Setting · Concurrency**. Limit the comparison to one model, machine, engine and context. Select a group to inspect its runs.
+
+Keep an aggregate rate for the whole workload separate from each request’s generation speed. You can use **Add measurement** with a name such as **Combined throughput (tok/s)** to record an aggregate rate.
 
 ## Overview filters
 
@@ -112,11 +200,25 @@ Choose **Apply filters** to update totals, activity, charts and recent runs. Wit
 
 - Rates use tokens per second. Times use seconds. Enter memory in GB. Context limit and actual input length are separate. Missing values remain blank.
 - Prompt speed can be calculated from processed tokens and prompt time. Generation speed can be calculated from output tokens and generation time. Explicitly entered rates take precedence. On edits, if changing a count or duration would leave a conflicting speed, Context Rex offers **Keep speed** or **Recalculate**. When the inputs no longer support calculation, **Clear speed** removes it. Cancel returns to the draft.
-- **Paste log** previews one llama.cpp timing block, compact CLI result, server response, Basalt summary or request JSON. Basalt 0.8.0 compact server lines, native summaries and `--request-lines` output are supported. JSON timing fields shared by multiple engines use your selected engine. Review the values before applying. Formats vary between builds. Raw pasted logs are discarded. Unknown engines and formats still work through manual entry.
+- **Paste log** previews one llama.cpp timing block, compact CLI result, server response, Basalt summary or request JSON. Basalt 0.8.0 compact server lines, native summaries and `--request-lines` output are supported. JSON timing fields shared by multiple engines use your selected engine. Check the preview before applying. Verify the engine and **Status** before saving, especially after an interrupted request. Formats vary between builds. Raw pasted logs are discarded. Unknown engines and formats still work through manual entry.
 - Changing engines clears the previous preset label and engine version. Review existing settings before carrying them over. Applying a new log replaces the previous standard measurements, retaining context and manual custom entries. Editing an imported custom value makes it a manual entry. Review inherited prompt text if you change the prompt label.
 - Engine duration, time to first token, time to first visible answer and total client wait have separate fields. Context Rex does not time requests or run models itself.
 - Grouped charts summarize successful attempts with the chosen metric. Failures and warmups remain in history. Use the quality filter to restrict to passing answers. Match prompts, versions, cache state, settings and output length before drawing conclusions. Missing measurements can give each metric a different sample count.
 - Chart metrics include generation and prompt speed, first token and first visible text, prompt, generation, engine, load and total times, and peak RAM and VRAM. Counts and date filters use UTC days. Timestamps display in local time.
+
+[Back to guide topics](#context-rex-user-guide) · [Read the chart](#reading-the-chart) · [Find a saved flag](#find-a-saved-flag)
+
+## Troubleshooting
+
+**I can’t find the sample menu.** The [sample comparison](#try-the-built-in-comparison) appears on an unfiltered Overview with no saved runs. If your journal already has results, try the [comparison steps for saved runs](#compare-llamacpp-and-basalt).
+
+**I see Save run instead of Save & compare.** Open a saved run with a named machine, model and engine. Use **Repeat on another engine**, keep the machine and model, then select a different engine. To see two bars side by side, both runs need **Success**, the same context limit and a measurement for the same metric.
+
+**A run is missing from the chart.** Find it in **All runs** and check the status, context limit and selected measurement. A warmup or failed attempt stays in history. Check the date range, machine and engine selections as well as [Overview filters](#overview-filters).
+
+**Paste log missed a value.** Choose the engine first. Paste a single supported timing summary, check the preview and apply it before filling any gaps by hand. Leave unknown values blank. [See how imported measurements work](#measurements).
+
+**Choose backup won’t open my SQLite copy.** This picker accepts JSON. Follow the [SQLite recovery steps](#recovering-a-sqlite-copy) for a full database copy.
 
 ## Data and recovery
 
@@ -157,3 +259,5 @@ After a successful restore the window reloads. Reopen any other windows before e
 
 - **Export share-safe CSV** includes standard measurements, run IDs, timestamps, model and engine labels, version, quantization, status, quality and cache state. Machine names become numbered aliases within each file. Review labels and timestamps before sharing.
 - **Review private export → Export complete CSV** includes machine names, hardware, custom fields, notes, settings, commands and argument values. Only the dedicated prompt text field is omitted. Other fields can still contain prompts, credentials or private paths. Use JSON backups for recovery.
+
+[Back to guide topics](#context-rex-user-guide) · [Meet Rex](README.md) · [Beta feedback](README.md#help-test-the-beta)

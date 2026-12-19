@@ -1,24 +1,24 @@
 ![Context Rex — Log your local LLM experiments. Raise a tiny dinosaur. Crowned Rex in a sunny meadow.](media/context-rex-banner.png#gh-light-mode-only)![Context Rex — Log your local LLM experiments. Raise a tiny dinosaur. Wizard Rex under a crescent moon.](media/context-rex-banner-night.png#gh-dark-mode-only)
 
-<p align="center"><a href="#linux-beta">Linux beta</a> · <a href="#meet-rex">Meet Rex</a> · <a href="#try-the-sample-data">Try the sample data</a> · <a href="GUIDE.md">User guide</a> · <a href="#license">License</a></p>
+<p align="center"><a href="#linux-beta"><strong>Linux beta</strong></a> · <a href="#meet-rex">Meet Rex</a> · <a href="#try-the-sample-data">Samples</a> · <a href="GUIDE.md">Guide</a></p>
+
+Your model fit at 16K. At 32K, you ran out of VRAM. A week later, do you remember [which flags you used](GUIDE.md#find-a-saved-flag)?
+
+**Context Rex is an offline journal for local LLM benchmarks.** Run your model in your usual engine. Log the hardware, prompt and launch arguments alongside the results. Compare speed, latency and memory use across runs.
 
 > **Public beta preview · 100% vibe-coded.** I used Codex with GPT 6.3 Astra to build Context Rex. Please check imported measurements against your original logs and keep an independent backup of anything you care about.
 
-Your model worked at 16K. At 32K, you ran out of VRAM. A week later, you remember both numbers. Do you remember which flags you used?
-
-**Context Rex is an offline journal for local LLM benchmarks.** Keep your hardware, model, prompt, launch arguments and results together. Run inference in your usual engine, then compare speed, latency and memory use on your own machine.
-
-![Context Rex Overview in Matcha cream with three model curves, a breakdown by engine and recent sample runs](media/sample-overview.png)
-
-*Overview in Matcha cream. All performance screenshots use built-in simulated data. Actual speeds depend on your hardware and setup.*
-
 ## Linux beta
 
-**[Download Context Rex v0.1.0 for Linux Mint 22](https://github.com/HatchyManLabs/Context-Rex/releases/tag/v0.1.0)**
+**[Download v0.1.0 for Linux Mint 22](https://github.com/HatchyManLabs/Context-Rex/releases)**
 
-Under **Assets**, choose **`context-rex_0.1.0-1_amd64.deb`** for a 64-bit Intel or AMD PC. The ZIP and tar.gz archives contain this guide, images and license files. Use the `.deb` to install the app.
+Under **Assets**, choose the installer for 64-bit Intel or AMD PCs.
 
-Context Rex is closed source and free for personal, noncommercial use and qualifying independent creators.
+**`context-rex_0.1.0-1_amd64.deb`**
+
+GitHub’s ZIP and tar.gz archives contain documentation, images and license files. Use the `.deb` to install the app.
+
+Context Rex is closed source and free for [personal, noncommercial use and qualifying creators](#license).
 
 <details>
 <summary>Verify the download before installing (optional)</summary>
@@ -50,51 +50,53 @@ Look for **Good signature** from Hatchyman and **`context-rex_0.1.0-1_amd64.deb:
 <details>
 <summary>How to install or upgrade Context Rex</summary>
 
-Already using Context Rex? Choose **Settings → Export data → Save SQLite copy** to back up your runs and Rex. Close the app before upgrading.
+Already using Context Rex? Choose **Settings → Export data → Save SQLite copy** to [back up your runs and Rex](GUIDE.md#data-and-recovery). Close the app before upgrading.
 
 1. Double-click the downloaded `.deb` file in Linux Mint and choose **Install** or **Upgrade** in Package Installer.
 2. Open **Context Rex** from the application menu.
 3. Review the license on first launch and choose **Accept** if you agree. No account or online activation is needed.
 
-You can explore the built-in examples without downloading a model or setting up an inference server.
-
 </details>
+
+![Context Rex in Matcha cream. The simulated Overview shows 148 runs across three machines and plots generation speed for three models from 1K to 64K.](media/overview-matcha.png#gh-light-mode-only)![Context Rex in Polar night. The simulated Overview shows 148 runs across three machines and plots generation speed for three models from 1K to 64K.](media/overview-polar.png#gh-dark-mode-only)
+
+*The built-in [sample data](#try-the-sample-data) lets you explore the charts without a model. The numbers are simulated.*
 
 ## Meet Rex
 
-**Even an out-of-memory run can hatch Rex.** Every new journal starts with an egg. Your first saved attempt hatches it. Warmups and failures count toward growth. Edits and built-in samples don’t.
+**Even an out-of-memory run can hatch Rex.** Your journal starts with an egg. The first attempt you save hatches it. Warmups and failures count toward growth. Edits and built-in samples don’t.
 
 ![Rex grows from Egg at zero runs to Baby at one, Junior at five, Teen at ten and Adult at twenty](media/rex-growth.png)
 
-Choose one of five families, give Rex a name and pick a color when he hatches. At 20 saved runs, he unlocks eight outfits. To try the crown early, open **Rex → Growth → Adult** and choose **High score**.
+Pick a family while Rex is still in the egg. Once he hatches, give him a name and choose a color. At 20 saved runs, he unlocks eight outfits.
 
-![Adult Rex wearing the High score crown in the daytime meadow, with the growth stages and outfit picker visible](media/rex-day.png)
+![Adult Rex previews the High score crown in a sunny meadow. The Growth panel shows the five stages.](media/rex-day.png#gh-light-mode-only)![Adult Rex previews the Wizard outfit under a crescent moon. The Growth panel shows the five stages.](media/rex-night.png#gh-dark-mode-only)
 
-*The adult outfit is in preview mode. You can try it with zero saved runs.*
+*Try either look with zero saved runs. Open **Rex → Growth → Adult**, pick [High score](media/rex-day.png) or [Wizard](media/rex-night.png), then choose **Back to Rex** to leave the preview.*
 
-<details>
-<summary>See Rex after dark in the Wizard outfit</summary>
-
-![Rex in the Polar night palette wearing the Wizard outfit under a crescent moon](media/rex-night.png)
-
-Choose **Night** in the meadow, then try the **Polar night** color and **Wizard** outfit. **Back to Rex** leaves the preview without changing your companion.
-
-</details>
-
-Click the pond for a drink or the hay for a nap. There are no penalties for taking time away. Turn off **Settings → Show Rex** to hide him. Your saved runs will still count.
+Click the pond for a drink or the hay for a nap. There are no penalties for taking time away. Turn off **Settings → Show Rex** to hide him. Your runs will [still count](GUIDE.md#rex).
 
 ## Try the sample data
 
-Before saving your first run, open **Overview → Sample models → Compare engines**. This switches to a separate example with 42 simulated runs of the same Demo 8B model on one machine. Follow the lines from 1K to 64K to see how generation speed changes with the context limit.
+Before you save your first run, open **Overview** with no filters. If the examples are hidden, choose **Show samples**. You can try this without adding anything to your history, backups or exports.
 
-![Simulated llama.cpp and Basalt generation speeds across seven context limits in the Polar night theme](media/compare-engines.png)
+1. In **Sample models**, choose **Compare engines**. The dashboard switches from 148 sample runs to 42 simulated runs of **Demo 8B** on one desktop.
+2. Choose **Generation speed**, open **View values** and find **8K** (8,192 tokens). The medians are **92 tok/s** for llama.cpp and **78 tok/s** for Basalt, each from three runs.
+3. Change **Baseline** from **llama.cpp** to **Basalt**. The difference is still 14 tokens per second. Only the starting point changed.
+
+| Baseline | Speed change at 8K |
+| --- | --- |
+| llama.cpp | Basalt −15.22% |
+| Basalt | llama.cpp +17.95% |
 
 <details>
-<summary>View the exact numbers and switch the baseline</summary>
+<summary>See the seven context limits and the exact values</summary>
 
-Choose **View values** and find the **8K** row. The sample medians are 92 and 78 tokens per second, with three simulated runs each. Change **Baseline** from llama.cpp to Basalt. The difference changes from −15.22% to +17.95%, while both speeds stay the same.
+![Simulated generation speed for llama.cpp and Basalt on Demo 8B, with 21 runs each from 1K to 64K.](media/compare-engines.png)
 
-![Sample values showing medians, run counts and percentage differences with llama.cpp as the baseline](media/sample-values.png)
+![The 8K row shows 92 and 78 tokens per second, with llama.cpp as the baseline and three runs per engine.](media/sample-values.png)
+
+The table divides the 14 tok/s gap by the baseline speed. That’s 14 ÷ 92 in one direction and 14 ÷ 78 in the other. [Read the chart guide](GUIDE.md#reading-the-chart) for missing values and sample counts.
 
 </details>
 
@@ -107,20 +109,39 @@ Select **Compare machines** in the sample menu and choose **Peak VRAM** as the m
 
 </details>
 
-Sample data stays out of your history, backups and exports.
+## Your first experiment
+
+You can [practice without a model](GUIDE.md#practice-with-fictional-runs) using two fictional timing summaries. This exercise saves three runs and counts toward Rex’s growth.
+
+1. **Set up.** Choose **Log run** or press **N**. Select a machine or choose **+ Add machine**. Enter your model, engine, prompt label and context limit in tokens.
+2. **Record a result.** Type in measurements from any engine, or use **Paste log** for one supported llama.cpp or Basalt timing summary. Review the preview before choosing **Apply values**. Select **Save run**.
+3. **Compare.** Open the run in **All runs** and choose **Repeat on another engine**. Keep the machine and model. Match the prompt, quantization, cache state, context and output length. Enter the second engine and measurements, then choose **Save & compare**.
+
+In **View values**, choose an underlined median to see the runs behind it. **Copy table** gives you a Markdown comparison. Both actions use your own saved runs. Check the labels before sharing.
+
+<details>
+<summary>Why do three saved attempts produce only two bars?</summary>
+
+Imagine the 32K attempt ran out of memory. You dropped to 16K and got 42 tokens per second on one engine and 38 on another. **All runs** keeps all three attempts. With both engines selected, **Overview** shows one bar per engine at 16K. Rex gets credit for all three.
+
+![Fictional journal with three attempts and two 16K bars. Each bar has one successful run, marked n=1.](media/three-attempts.png)
+
+</details>
+
+[Compare engines or machines](GUIDE.md#compare-llamacpp-and-basalt) · [Save a comparison](GUIDE.md#save-a-comparison) · [Understand the measurements](GUIDE.md#measurements)
 
 ## Engines and launch arguments
 
 Context Rex supports custom inference engines and launch arguments, with built-in offline command references for llama.cpp and Basalt. No inference engines or model weights are included.
 
-Open **Engines → Add engine** to register your own backend. Choose **Add argument** to define a flag or **Import help** to review flags from pasted `--help` output. Your selections appear under **Log run → Launch arguments**.
+Open **Engines → Add engine** to register a backend. Choose **Add argument** to define a flag or [**Import help**](GUIDE.md#add-an-engine-or-import-help) to review flags from pasted `--help` output. Your choices appear under **Log run → Launch arguments**.
 
 <details>
 <summary>Browse the offline command reference</summary>
 
 ![The Engines screen showing llama.cpp, Basalt, the Add engine button and a search for context in llama-cli](media/engine-reference.png)
 
-Select a flag to see its aliases, required value and an example. You can also add a note about what worked on your machine.
+Select a flag to see what it does, which aliases it has and whether it takes a value. You can also add a note about what worked on your machine.
 
 ![The llama.cpp argument guide showing the context size option, its alias and a sample value of 8192](media/context-flag.png)
 
@@ -128,40 +149,22 @@ The catalog describes a particular engine build. Check your installed version if
 
 </details>
 
-## Your first experiment
+**Running models in parallel?** Run them in your own engine. Record each result separately under one experiment and add a **Concurrency** setting. [Group runs by concurrency](GUIDE.md#parallel-workloads) to compare a model running alone with the same model sharing the machine.
 
-1. **Record a baseline.** Press **N** and enter the machine, model, engine and context limit. Use **Paste log** for a supported llama.cpp or Basalt timing summary, or enter measurements from any engine by hand.
-2. **Repeat the workload.** Open the saved run and choose **Repeat on another engine**. Match the prompt, quantization, context, cache state and output length. Enter the second engine and its measurements, then choose **Save & compare**.
-3. **Inspect a result.** Open **View values**. Choose an underlined median to see the runs behind it, or use **Copy table** to share a Markdown comparison.
+## Backups and sharing
 
-<details>
-<summary>Hatch Rex with two fictional runs, no model required</summary>
-
-Unlike the built-in samples, these entries will be saved in your journal. Press **N**, name the experiment **Rex demo**, and enter **Demo 8B** as the model. Use the same setup for both rows.
-
-| Context | Status | Generation | Button |
-| ---: | --- | --- | --- |
-| 32768 | Out of memory | Leave blank | Save & next |
-| 16384 | Success | 42 tok/s | Save run |
-
-Open **Rex** to meet your hatchling. In a new journal, **All runs** shows two attempts and **Overview** plots one speed. The failed run stays in history and contributes nothing to the median.
-
-</details>
-
-<details>
-<summary>Keep your results and Rex together</summary>
-
-Your runs live in a local SQLite database. **Settings → Export data → Save SQLite copy** keeps the full history and Rex together. A JSON backup omits Rex. Restoring it keeps the destination’s companion. Both backup formats are unencrypted, so keep them private.
-
-For a smaller export, filter **All runs** and choose **Export share-safe CSV**. Machine names become numbered aliases. Review model names, engine labels and timestamps before sharing.
-
-</details>
+- **Keep your history and Rex together.** Choose **Settings → Export data → Save SQLite copy**. A JSON backup omits Rex. Restoring JSON keeps the companion on the destination machine. Both formats are unencrypted. [Backup and recovery guide](GUIDE.md#data-and-recovery)
+- **Share selected results.** Filter **All runs** and choose **Export share-safe CSV**. Machine names become numbered aliases. Review model names, engine labels and timestamps before sharing. [See what each export includes](GUIDE.md#exporting-results)
 
 ## Help test the beta
 
-I’d especially like to hear about a log that imported incorrectly, a comparison that looks off or a step where you got stuck. Use [Issues](https://github.com/HatchyManLabs/Context-Rex/issues) to share your OS, app and engine versions, the steps you took, what you expected and what you saw.
+I’d especially like to hear about a timing that imported incorrectly, a chart that looked wrong or a step where you got stuck. [Open an issue](https://github.com/HatchyManLabs/Context-Rex/issues) or check the [troubleshooting guide](GUIDE.md#troubleshooting).
 
-Remove private prompts, personal paths and credentials from screenshots or examples. Please keep raw logs, databases and backups out of public reports.
+- Include your Linux version, Context Rex installer filename and engine version if relevant.
+- Tell me what you clicked, what you expected and what happened.
+- For chart issues, include the metric, context limit and baseline.
+
+Please use sample data or made-up values where possible. Remove private prompts, paths and credentials from examples and screenshots. Keep raw logs, databases and backups out of public reports.
 
 ## License
 
