@@ -1,0 +1,161 @@
+Context Rex Personal and Creator License
+Version 1.1
+
+1. Scope and acceptance
+
+This agreement is between you and the person or entity identified as
+the publisher in the release information accompanying this copy of
+Context Rex (the “Publisher”). That information identifies the app
+version and how to contact the Publisher. The “App” means that release,
+including its original code, documentation and artwork, to the extent
+the Publisher controls the relevant rights. Section 5 covers third-party
+material and rights you have independently.
+
+You may obtain an official copy and take the installation and launch
+steps needed to review these terms. To use the App beyond that, expressly
+accept this license at download, installation or first launch. If you
+accept for an organization, you must have authority to bind it. If you
+decline, exit without using the App except to recover existing data as
+described in section 5. Downloading alone does not mean you agree.
+
+2. Free permission
+
+Subject to these conditions, the Publisher grants you a worldwide,
+nonexclusive, royalty-free license to download, install, back up, run
+and privately modify the App for the following purposes. You need not
+publish or submit changes. This license has no scheduled expiration for
+this version. It does not promise updates or support.
+
+Personal use. You may use the App as an individual for your own
+noncommercial activities, including hobbies, learning, independent study
+and personal research. Your job and the device you use do not determine
+whether a project is personal. Work for an employer, organization,
+business or client is outside this personal permission.
+
+Independent creator use. You may use the App to research, prepare, edit,
+publish, promote, archive and monetize independent editorial or
+educational coverage. Examples include videos, livestreams, podcasts,
+tutorials, reviews, articles, newsletters and AI or hardware comparisons.
+The intended audience must be the public or a readership, membership or
+subscriber community generally open to people interested in the content.
+A private client or an internal company group does not qualify just by
+being called a subscriber or member. Genuine preparation, embargoed
+work, unpublished tests and abandoned stories are covered.
+
+This includes individual creators, independently operated creator
+businesses and independent editorial teams of any size or revenue.
+They may provide working copies to their staff and contractors solely
+for that coverage. They must ensure those people follow these terms
+and stop using those copies when their role ends. A creator may have
+other lines of business. Only the qualifying editorial work is covered.
+
+The creator or editorial team controls the testing, conclusions and
+publication decisions. Ads, affiliate links, subscriptions, memberships,
+donations, sponsorships, loaned equipment and review samples are allowed.
+A sponsor of any size may suggest topics, check facts, agree on an
+embargo date and receive credit or ad placements. It may not dictate
+the findings, veto coverage or suppress results. A sponsorship gives
+the sponsor no right to use the App or obtain a private evaluation.
+A company cannot use an in-house channel or a controlled affiliate
+to turn its own product marketing into independent coverage.
+
+Showing the App. For permitted uses, you may show the interface, including
+Rex as it appears in the App, in screenshots, recordings, demonstrations,
+clips and thumbnails. You may publish charts, comparisons and findings,
+including criticism. No approval, special credit or payment to the
+Publisher is required.
+
+For material shown this way as part of your content, you may grant
+platforms the worldwide, royalty-free, transferable and sublicensable
+rights needed to host, reproduce, distribute, adapt, display, perform,
+promote and monetize the content in connection with their services.
+This includes use by viewers through platform features such as embeds
+and clips. These rights cover the content and excerpts only. They do
+not authorize distributing the App or supplying its artwork separately.
+
+3. Other business uses
+
+All other business use is excluded, from sole proprietors and startups
+to large companies. This includes using the App to log, organize, compare
+or report results for internal research, purchasing decisions, product
+development, quality assurance, staff training, company marketing,
+client consulting or private reports. This license grants no general
+organizational use. Other uses require separate permission from the
+Publisher unless you have an independent right under section 5.
+
+Reviewing a commercial product independently is permitted. Using the
+App to develop that product for its seller, make a seller-controlled
+ad or deliver a private assessment is outside this license. Sharing
+some results publicly does not authorize a separate business purpose.
+Each use must qualify on its own, even when the same person, equipment
+or records are involved.
+
+4. Distribution and resale
+
+Share the official download link. You may share your own independent
+patches or modification instructions free of charge. Mark them as
+unofficial. Apart from depictions allowed in section 2, do not include
+the App, its code or its artwork, or supply pieces that together let
+someone reconstruct them without a separate copy. Licensed users may
+apply patches privately for permitted uses. Do not imply the Publisher
+endorses a modification, channel, product, sponsor or result.
+
+Except as expressly permitted here, you may not copy, distribute,
+sublicense, sell, rent, mirror, rebrand for distribution or bundle the
+App or its components, whether original or modified, free or paid.
+Do not offer the App as a service. Remote operation is limited to you
+and authorized team members for the uses allowed in section 2. Showing
+a demonstration to viewers does not give them control of the App.
+Do not require a payment, donation, purchase or membership to obtain,
+install, unlock or use the App or to receive a patch under this license.
+You may charge for qualifying content, including members-only coverage.
+
+5. Data, third-party material and other rights
+
+You retain your rights in your prompts, logs, measurements, reports and
+exports. The Publisher claims no ownership of them. You may read, convert,
+export and share your own data, including with independent tools. Even if
+you decline these terms, lose eligibility or face termination, you may
+still open the App solely to retrieve and export existing records. These
+data rights do not authorize using the App to perform excluded work or
+give you rights in other people’s data.
+
+Third-party components remain under their own terms. See
+THIRD_PARTY_NOTICES.md and the accompanying license files for Lucide,
+Feather, llama.cpp and Basalt. These terms do not limit rights granted
+by those licenses, including rights to use those components separately.
+No right to the development repository or to use the Publisher’s marks
+as your own is granted. Truthful identification of the App is permitted.
+Nothing here limits rights you have independently under applicable law.
+
+6. Duration and violations
+
+Stop any use outside this license immediately. If one activity stops
+qualifying, other eligible activities remain covered. For a material
+breach, the Publisher may give you written notice describing the breach.
+If you fail to correct it within 30 calendar days after receiving that
+notice, the Publisher may terminate this license by a second written
+notice, effective on receipt. Email counts as written notice. The time
+to correct a breach gives no permission for an excluded use.
+
+After termination, stop using the App except for the recovery allowed
+in section 5. Downloading another copy or accepting again does not
+restore a terminated license for this version without the Publisher’s
+written consent. Rights in your data, third-party rights and permission
+to publish, keep available and monetize content lawfully created under
+section 2, including its platform permissions, survive. Terms offered
+for a later release do not change this license for this version.
+
+7. Warranty and liability
+
+TO THE EXTENT PERMITTED BY LAW, THE APP IS PROVIDED “AS IS” AND “AS
+AVAILABLE” WITHOUT EXPRESS OR IMPLIED WARRANTIES, INCLUDING WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NONINFRINGEMENT
+OR ACCURACY OF RESULTS. Keep independent backups and verify results
+before relying on them.
+
+To the extent permitted by law, the Publisher will not be liable for
+indirect, incidental, special or consequential damages, lost profits or
+lost data arising from the App or its use. Nothing here excludes rights,
+warranties or liabilities that applicable law does not allow the parties
+to exclude.
