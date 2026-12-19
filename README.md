@@ -14,14 +14,18 @@ Your model worked at 16K. At 32K, you ran out of VRAM. A week later, you remembe
 
 ## Linux beta
 
-**Context Rex v0.1** is planned as a 64-bit Linux Mint package for Intel and AMD PCs. The public download isn’t available yet. This first release will be closed source and free for personal, noncommercial use and qualifying independent creators.
+**[Download Context Rex v0.1 for Linux Mint](https://github.com/HatchyManLabs/Context-Rex/releases)**
+
+Under **Assets** on the latest beta release, select the `.deb` package for 64-bit Intel or AMD PCs (`amd64`).
+
+Context Rex is closed source and free for personal, noncommercial use and qualifying independent creators.
 
 <details>
-<summary>How installation will work</summary>
+<summary>How to install Context Rex</summary>
 
-1. When the beta opens, download the official `.deb` package from **Releases**.
-2. Double-click the file and choose **Install Package** in Linux Mint.
-3. Open **Context Rex** from the application menu. Review the license on first launch and choose **Accept** if you agree.
+1. Double-click the downloaded `.deb` file and choose **Install Package** in Linux Mint.
+2. Open **Context Rex** from the application menu.
+3. Review the license on first launch and choose **Accept** if you agree.
 
 You can explore the built-in examples without downloading a model or setting up an inference server.
 
@@ -126,7 +130,7 @@ For a smaller export, filter **All runs** and choose **Export share-safe CSV**. 
 
 ## Help test the beta
 
-I’d especially like to hear about a log that imported incorrectly, a comparison that looks off or a step where you got stuck. When the beta opens, use **Issues** to share your OS, app and engine versions, the steps you took, what you expected and what you saw.
+I’d especially like to hear about a log that imported incorrectly, a comparison that looks off or a step where you got stuck. Use **Issues** to share your OS, app and engine versions, the steps you took, what you expected and what you saw.
 
 Remove private prompts, personal paths and credentials from screenshots or examples. Please keep raw logs, databases and backups out of public reports.
 
@@ -138,6 +142,6 @@ Hatchyman publishes Context Rex as proprietary software under the [Context Rex P
 - **Independent creators and editorial teams** can publish and monetize qualifying coverage, including sponsored reviews, when they control the testing, conclusions and publication. You can show the app and Rex in your coverage.
 - **Other business and organizational uses** require separate permission. This includes internal testing, consulting and private client reports.
 
-You retain your rights to your data and can retrieve and export existing records even if you decline the terms. Please share the official download link when available. The license restricts redistribution, resale and hosting the app as a service.
+You retain your rights to your data and can retrieve and export existing records even if you decline the terms. Please share the [official download link](https://github.com/HatchyManLabs/Context-Rex/releases). The license restricts redistribution, resale and hosting the app as a service.
 
 Read the [full license](LICENSE.txt) and [third-party notices](THIRD_PARTY_NOTICES.md) for the complete terms.
