@@ -49,7 +49,12 @@ Keep the setup, change **Context** to **16384** and check that **Status** is **S
 [ Prompt: 1024.0 t/s | Generation: 42.0 t/s ]
 ```
 
+<details>
+<summary>See the 16K log preview before applying the measurements</summary>
+
 ![An example log preview shows 1024 tokens per second for the prompt and 42 for generation. The context limit is 16384.](media/paste-timing.png)
+
+</details>
 
 Check the preview. Choose **Apply values** and then **Save run**. You now have two attempts and one generation speed.
 
@@ -63,7 +68,12 @@ prompt 512 tokens = 0 reused + 512 read in 500 ms (1024 tok/s), 152 generated in
 
 Check for **38 tok/s** under generation, choose **Apply values** and select **Save & compare**. Select **Generation speed** if needed.
 
+<details>
+<summary>See the two 16K bars and all three attempts on Overview</summary>
+
 ![Three attempts recorded. The 16K generation chart shows one measurement each for llama.cpp at 42 tokens per second and Basalt at 38.](media/three-attempts.png)
+
+</details>
 
 **Why two bars?** The failed 32K attempt stays in history. The two successes share one context limit. Each has a sample count of one, shown as **n=1**. To come back to this chart later, [save the comparison](#save-a-comparison) from **Overview**.
 
@@ -146,7 +156,12 @@ This separate example uses two fictional llama.cpp runs with a flag recorded in 
 2. Open **Compare → Group by** and choose **Launch · --ctx-size**. Set **Measurement** to **Generation speed**. Use **Filters** to narrow the comparison to your experiment.
 3. Select a flag value to see the runs in that group. A dash means there’s no speed to report. Check the individual attempts to find out why.
 
+<details>
+<summary>See the generation speeds grouped by launch flag</summary>
+
 ![A fictional flag comparison shows 42 tokens per second at 16384 and no speed at 32768. The second group has zero successful runs out of one.](media/compare-context.png)
+
+</details>
 
 The 16K attempt succeeded. Select the **32768** group to see why its speed is blank. In this example, the run ended with **Out of memory**.
 
