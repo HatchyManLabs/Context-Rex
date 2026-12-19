@@ -2,7 +2,7 @@
 
 <p align="center"><a href="#linux-beta">Linux beta</a> · <a href="#meet-rex">Meet Rex</a> · <a href="#try-the-sample-data">Try the sample data</a> · <a href="GUIDE.md">User guide</a> · <a href="#license">License</a></p>
 
-> **Public beta preview · 100% vibe-coded.** I described what I wanted and AI wrote all the code for Context Rex. Please check imported measurements against your original logs and keep an independent backup of anything you care about.
+> **Public beta preview · 100% vibe-coded.** Codex Rex vibe coded with gpt 6.3 astra. Please check imported measurements against your original logs and keep an independent backup of anything you care about.
 
 Your model worked at 16K. At 32K, you ran out of VRAM. A week later, you remember both numbers. Do you remember which flags you used?
 
