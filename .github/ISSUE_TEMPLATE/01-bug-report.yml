@@ -1,0 +1,45 @@
+name: Report a bug
+description: Report a problem with installation, imported timings, charts or another part of Context Rex.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Treat everything you submit as public. Use built-in samples or made-up values. Remove private prompts, machine names, paths and credentials from examples and screenshots. Never attach raw logs, databases or backups.
+
+        For a suspected security issue, contact Hatchyman privately at hatchymanlabs@gmail.com. Start with a short description and leave out sensitive data.
+  - type: input
+    id: platform
+    attributes:
+      label: Linux distribution and version
+      placeholder: Linux Mint 22.3, x86-64
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Context Rex version or installer filename
+      placeholder: context-rex_0.1.0-1_amd64.deb
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine and version, if relevant
+      placeholder: Basalt 0.8.0
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I reproduce the problem?
+      description: List the screens and actions. For charts, include the metric, context limit and baseline.
+      placeholder: |
+        1. Open Overview and choose Compare engines in Sample models.
+        2. Open View values and change the baseline.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect, and what happened instead?
+      description: For an import problem, include the expected and displayed measurements with units. Use fictional values.
+    validations:
+      required: true

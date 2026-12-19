@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the troubleshooting guide
+    url: https://github.com/HatchyManLabs/Context-Rex/blob/main/GUIDE.md#troubleshooting
+    about: Check common questions about measurements, charts and recovery before reporting a bug.

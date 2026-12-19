@@ -1,0 +1,22 @@
+name: Share beta feedback
+description: Suggest an improvement or tell me where you got stuck.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Treat everything you submit as public. Use built-in samples or made-up values. Remove private prompts, machine names, paths and credentials from examples and screenshots. Never attach raw logs, databases or backups.
+
+        For a suspected security issue, contact Hatchyman privately at hatchymanlabs@gmail.com. Start with a short description and leave out sensitive data.
+  - type: textarea
+    id: task
+    attributes:
+      label: What were you trying to do?
+      description: A short example helps. Mention the screen or step that took extra work.
+      placeholder: I wanted to compare several context limits on the same machine.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would make that easier?
+      description: Describe the result you wanted, even if you don’t have a specific feature in mind.
