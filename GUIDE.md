@@ -123,7 +123,7 @@ Choose **Apply filters** to update totals, activity, charts and recent runs. Wit
 Open **Settings → Export data** to back up all runs, machine profiles, library entries, personal engine definitions, pins and notes. Save backups in a private location separate from the app. Both options are unencrypted. The built-in engine catalogs ship with Context Rex.
 
 - **Save JSON backup** produces a portable history without Rex. Restoring it keeps the destination database’s existing companion, including name, appearance and earned growth. If the restored history has more runs, growth increases to match, up to 20. Context Rex tests the file by restoring it in a private temporary database before offering the download or replacing a previous backup. Leave free disk space for the temporary copy. If verification fails, your previous backup stays in place.
-- **Save SQLite copy** preserves Rex with the complete database, including older records and large histories that cannot be exported as JSON. It includes committed changes even while the app is open. Context Rex checks the copy’s database structure, integrity and references between records. Choose a new filename ending in `.sqlite3`. Keep this file private, as it may also contain remnants of deleted data.
+- **Save SQLite copy** preserves Rex with the complete database, including older records and large histories that cannot be exported as JSON. It includes committed changes even while the app is open. Context Rex checks the copy’s database structure, integrity and references between records. Choose a new filename ending in `.sqlite3`. Keep this file private, as it may also contain remnants of deleted data. See [Recovering a SQLite copy](#recovering-a-sqlite-copy).
 
 Always choose an unused SQLite filename. Files ending in `-wal`, `-shm` or `-journal` can belong to an earlier database with that name. Keep them with the original database.
 
@@ -137,9 +137,21 @@ If replacing records would also change unrelated local data through a database r
 
 After a successful restore the window reloads. Reopen any other windows before editing. This prevents an old edit or **Undo** from affecting a restored run with the same ID.
 
-### Keeping a SQLite copy
+### Recovering a SQLite copy
 
-A SQLite copy contains your history and companion. Save it under a new name and keep the original safe. The JSON restore picker accepts JSON backups only. If you need to restore a SQLite copy, close Context Rex first and follow the recovery instructions for your installed version. Keep any matching database journal files with the database they belong to.
+**Recovery replaces your current history and Rex with the ones in the backup.** Newer runs stay in the files you set aside. **Settings → Choose backup** accepts JSON only. To recover a SQLite copy on Linux Mint, use the file manager.
+
+1. **Close Context Rex.** Close all its windows and any other program using the database. On a new installation, complete first launch once, then close the app.
+2. **Find your data folder.** In the file manager, press **Ctrl+L**, enter `~/.local/share/benchlog/data/` and press **Enter**. If you use a custom `XDG_DATA_HOME`, open `benchlog/data/` inside it. If `benchlog.sqlite3` is missing, stop and check your Linux account and data folder.
+3. **Prepare a working copy.** Use a trusted file you made with **Save SQLite copy** or an automatic safety copy named `before-restore-*.sqlite3` or `before-upgrade-*.sqlite3` in the data folder. Copy it into a new, empty private folder outside the data folder. Name the duplicate exactly `benchlog.sqlite3`. Keep the original backup untouched.
+4. **Set aside your current history.** Select the current `benchlog.sqlite3` in the data folder along with any files below that exist. Move them together into a second empty private folder called **Previous history**. Keep their names unchanged.
+   - `benchlog.sqlite3-wal`
+   - `benchlog.sqlite3-shm`
+   - `benchlog.sqlite3-journal`
+5. **Put the working copy in place.** Move the duplicate from step 3 into the data folder. If asked to overwrite anything, cancel and check step 4. Never mix files from different histories.
+6. **Reopen Context Rex.** Check **All runs**, **Library** and **Rex** before adding or editing anything. Keep **Previous history** until you’re sure you have the right data.
+
+**To undo recovery**, close Context Rex and any other program using the database. Move the replacement database and any matching files listed in step 4 together into a different empty folder. Move the entire **Previous history** set back into the data folder, then reopen Context Rex and check your history.
 
 ### Exporting results
 
