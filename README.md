@@ -132,3 +132,7 @@ Use sample data or made-up values in reports. Remove private prompts, paths and 
 This is my first software release. I built Context Rex to keep track of my own experiments. It’s 100% vibe-coded with Codex and GPT 6.3 Astra. I’m keeping this beta closed source while I work through early feedback. I’m strongly considering making Context Rex open source.
 
 For now, the [Context Rex Personal and Creator License v1.1](LICENSE.txt) applies. You keep the rights to your data and can export existing records even if you decline the license. Please share the [official download link](https://github.com/HatchyManLabs/Context-Rex/releases) instead of redistributing the installer. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Licensing questions](mailto:hatchymanlabs@gmail.com)
+
+<p align="center">
+  <img src="media/hatchyman-labs.png" alt="HatchyMan Labs" width="152" height="152">
+</p>
